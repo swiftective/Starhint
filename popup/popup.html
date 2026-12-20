@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starhint</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-32.png" alt="Starhint" class="brand-icon" />
+        <div class="brand-meta">
+          <div class="brand-name">Starhint</div>
+          <div id="status-badge" class="status-pill">
+            <span class="status-dot"></span>
+            <span id="status-text">Active</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="toggle-global-btn" class="icon-btn" type="button" title="Toggle Starhint on/off">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+        </button>
+        <button id="open-help-btn" class="icon-btn" type="button" title="Show shortcuts on page (?)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </button>
+        <button id="open-options-btn" class="icon-btn" type="button" title="Open Marks Studio & Settings">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="site-card" class="site-card">
+      <div class="site-top">
+        <div id="site-badge" class="domain-badge">?</div>
+        <div class="site-info">
+          <div id="site-domain" class="site-domain">Loading tab…</div>
+          <div id="site-path" class="site-path"></div>
+        </div>
+        <button id="toggle-site-btn" class="pill-btn" type="button">Pause site</button>
+      </div>
+      <form id="quick-mark-form" class="quick-mark-form">
+        <span class="quick-label">Mark page →</span>
+        <input id="quick-mark-key" class="key-input" type="text" maxlength="1" placeholder="g" autocomplete="off" aria-label="Mark letter" />
+        <button id="quick-mark-btn" class="accent-btn" type="submit">Add to Ring</button>
+      </form>
+      <div id="system-notice" class="system-notice" hidden>
+        Keyboard shortcuts are restricted on browser system pages, but jumping and cycling rings from here still works.
+      </div>
+    </section>
+
+    <section class="rings-section">
+      <div class="section-head">
+        <h2>Domain Rings</h2>
+        <span id="ring-summary" class="summary-chip">0 marks</span>
+      </div>
+      <div id="rings-list" class="rings-list"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="cheat-strip">
+        <span><kbd>f</kbd> Hints</span>
+        <span><kbd>m</kbd> Mark</span>
+        <span><kbd>'</kbd> Jump</span>
+        <span><kbd class="amber">,</kbd> Cycle</span>
+        <span><kbd>o</kbd> Go</span>
+      </div>
+      <button id="studio-link" class="studio-link" type="button">Studio →</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/domain-utils.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

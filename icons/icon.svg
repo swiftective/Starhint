@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2433" />
+      <stop offset="55%" stop-color="#11151E" />
+      <stop offset="100%" stop-color="#0B0D12" />
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#F5B942" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="starGrad" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#FFE49E" />
+      <stop offset="50%" stop-color="#F5B942" />
+      <stop offset="100%" stop-color="#D98A1C" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4FD1C5" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#F5B942" stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+  <!-- Keycap rounded square body -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgGrad)" stroke="#333C50" stroke-width="3" />
+  <rect x="10" y="10" width="108" height="104" rx="24" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1.5" />
+  <!-- Warm ambient starlight glow -->
+  <circle cx="64" cy="61" r="46" fill="url(#amberGlow)" />
+  <!-- Orbital domain ring -->
+  <ellipse cx="64" cy="62" rx="40" ry="18" transform="rotate(-24 64 62)" fill="none" stroke="url(#ringGrad)" stroke-width="3.5" stroke-opacity="0.82" />
+  <!-- Orbiting domain dot -->
+  <circle cx="98" cy="46" r="6" fill="#4FD1C5" stroke="#0D1017" stroke-width="2" />
+  <!-- Four-point Starhint star -->
+  <path d="M64 20 C67.5 46, 78 56.5, 104 60 C78 63.5, 67.5 74, 64 100 C60.5 74, 50 63.5, 24 60 C50 56.5, 60.5 46, 64 20 Z" fill="url(#starGrad)" />
+  <circle cx="64" cy="60" r="6.5" fill="#FFF7DE" />
+</svg>

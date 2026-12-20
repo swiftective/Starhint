@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Starhint",
+  "version": "1.0.0",
+  "description": "Fast Vim-style keyboard navigation, link hints, and multi-domain mark rings. Mark with m, jump with ', and cycle domains with ,.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Starhint — Marks & Domain Rings",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "bookmarks",
+    "history",
+    "sessions",
+    "activeTab",
+    "favicon"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/domain-utils.js",
+        "shared/defaults.js",
+        "shared/storage.js",
+        "content/styles.js",
+        "content/ui.js",
+        "content/hints.js",
+        "content/find.js",
+        "content/main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

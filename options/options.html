@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starhint Studio — Marks, Domain Rings &amp; Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/icon-48.png" alt="Starhint" class="brand-logo" />
+        <div>
+          <div class="brand-title">Starhint</div>
+          <div class="brand-sub">Observatory Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Sections">
+        <button class="nav-item active" data-section="marks" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 6 15.7"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>Domain Rings</span>
+        </button>
+        <button class="nav-item" data-section="keybindings" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          <span>Keybindings</span>
+        </button>
+        <button class="nav-item" data-section="settings" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Behavior &amp; Look</span>
+        </button>
+        <button class="nav-item" data-section="exclusions" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          <span>Excluded Sites</span>
+        </button>
+        <button class="nav-item" data-section="backup" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Import &amp; Export</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <div class="tip-title">Quick Flow</div>
+        <div class="tip-row"><kbd class="amber">m</kbd><kbd>g</kbd> <span>Mark domain into <strong>g</strong></span></div>
+        <div class="tip-row"><kbd>'</kbd><kbd>g</kbd> <span>Jump to active <strong>g</strong></span></div>
+        <div class="tip-row"><kbd class="amber">,</kbd><kbd>g</kbd> <span>Cycle <strong>g</strong> domains</span></div>
+        <div class="tip-row"><kbd>M</kbd><kbd>g</kbd> <span>Pick a link to mark</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Marks & Domain Rings Section -->
+      <section id="sec-marks" class="section active">
+        <header class="page-head">
+          <div>
+            <h1>Domain Rings</h1>
+            <p>Group multiple domains under any mark letter. Press <kbd class="amber">,</kbd> + letter to cycle through them seamlessly.</p>
+          </div>
+          <div class="head-actions">
+            <button id="load-examples-btn" class="btn ghost" type="button">Load Examples</button>
+            <button id="new-entry-btn" class="btn primary" type="button">+ New Mark / Domain</button>
+          </div>
+        </header>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-label">Mark Rings</span>
+            <span id="stat-rings" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Saved Domains</span>
+            <span id="stat-domains" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Multi-Domain Rings</span>
+            <span id="stat-multi" class="stat-value teal">0</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="marks-search" class="input search-input" type="search" placeholder="Filter by mark letter, domain, URL, or label…" />
+        </div>
+
+        <div id="rings-grid" class="rings-grid"></div>
+      </section>
+
+      <!-- Keybindings Section -->
+      <section id="sec-keybindings" class="section">
+        <header class="page-head">
+          <div>
+            <h1>Keybindings</h1>
+            <p>Click any shortcut to rebind it. Single keys, uppercase Shift keys, and multi-key chords like <kbd>gg</kbd> or <kbd>gm</kbd> are supported.</p>
+          </div>
+          <div class="head-actions">
+            <button id="reset-keys-btn" class="btn ghost" type="button">Reset Defaults</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <input id="keys-search" class="input search-input" type="search" placeholder="Search commands or keys (e.g. cycle, mark, tab)…" />
+          <div id="key-capture-banner" class="capture-banner" hidden></div>
+        </div>
+
+        <div id="keybindings-container" class="kb-groups"></div>
+      </section>
+
+      <!-- Behavior & Appearance Section -->
+      <section id="sec-settings" class="section">
+        <header class="page-head">
+          <div>
+            <h1>Behavior &amp; Appearance</h1>
+            <p>Fine-tune how Starhint looks, cycles domains, renders link hints, and scrolls.</p>
+          </div>
+        </header>
+
+        <div class="settings-grid">
+          <div class="panel">
+            <h2>Appearance</h2>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Theme</div>
+                <div class="field-desc">Applies instantly to all overlays, popup, and Studio.</div>
+              </div>
+              <div class="segmented" id="theme-segmented">
+                <button type="button" data-theme="dark">Dark</button>
+                <button type="button" data-theme="light">Light</button>
+                <button type="button" data-theme="system">System</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Hint Badge Size</div>
+                <div class="field-desc">Controls link-hint tag legibility on dense pages.</div>
+              </div>
+              <div class="segmented" id="hint-size-segmented">
+                <button type="button" data-size="sm">Small</button>
+                <button type="button" data-size="md">Medium</button>
+                <button type="button" data-size="lg">Large</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Hint Characters</div>
+                <div class="field-desc">Home-row alphabet used to build prefix-free codes.</div>
+              </div>
+              <input id="hint-chars-input" class="input mono narrow" type="text" />
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Marks &amp; Domain Tabs (<kbd class="amber">,</kbd>)</h2>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Switch to Existing Open Tab</div>
+                <div class="field-desc">When jumping with <kbd>'</kbd>, focus an already-open tab matching the mark's domain. Pressing <kbd>,</kbd> + letter always cycles directly through all open tabs matching that mark's domain.</div>
+              </div>
+              <label class="switch">
+                <input id="switch-open-tab" type="checkbox" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Strict Vimium Lowercase Local Marks</div>
+                <div class="field-desc">When on, <kbd>'a</kbd> checks the current page's local scroll mark first before jumping across domains.</div>
+              </div>
+              <label class="switch">
+                <input id="strict-local-toggle" type="checkbox" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Insert Mode</h2>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Exit Insert Mode with <kbd class="amber">jk</kbd></div>
+                <div class="field-desc">Press <kbd>j</kbd> then <kbd>k</kbd> rapidly to exit temporary (<kbd>i</kbd>, 500 ms) or permanent (<kbd>gI</kbd>) Insert mode and blur text fields (removes the stray <code>j</code>; skips password inputs). <kbd>Esc</kbd>, <kbd>Ctrl+[</kbd>, and <kbd>Alt+a</kbd> always exit.</div>
+              </div>
+              <label class="switch">
+                <input id="jk-exit-toggle" type="checkbox" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div class="field" id="jk-timeout-field">
+              <div class="field-meta">
+                <div class="field-label"><kbd>jk</kbd> Speed Window</div>
+                <div class="field-desc">Maximum gap between <kbd>j</kbd> and <kbd>k</kbd> to trigger exit.</div>
+              </div>
+              <div class="slider-wrap">
+                <input id="jk-timeout-slider" type="range" min="100" max="500" step="10" />
+                <span id="jk-timeout-value" class="slider-val">220 ms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Scrolling &amp; Search</h2>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Scroll Step</div>
+                <div class="field-desc">Pixels scrolled per <kbd>j</kbd>, <kbd>k</kbd>, <kbd>h</kbd>, or <kbd>l</kbd> press.</div>
+              </div>
+              <div class="slider-wrap">
+                <input id="scroll-step-slider" type="range" min="32" max="240" step="4" />
+                <span id="scroll-step-value" class="slider-val">88 px</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-meta">
+                <div class="field-label">Smooth Scrolling</div>
+                <div class="field-desc">Animate scrolling and mark scroll restores smoothly.</div>
+              </div>
+              <label class="switch">
+                <input id="smooth-scroll-toggle" type="checkbox" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div class="field column">
+              <div class="field-meta">
+                <div class="field-label">Vomnibar Search Engine</div>
+                <div class="field-desc">Use <code>%s</code> where your search query should be inserted.</div>
+              </div>
+              <input id="search-engine-input" class="input mono" type="url" placeholder="https://www.google.com/search?q=%s" />
+              <div class="preset-row">
+                <button type="button" class="chip-btn" data-engine="https://www.google.com/search?q=%s">Google</button>
+                <button type="button" class="chip-btn" data-engine="https://duckduckgo.com/?q=%s">DuckDuckGo</button>
+                <button type="button" class="chip-btn" data-engine="https://kagi.com/search?q=%s">Kagi</button>
+                <button type="button" class="chip-btn" data-engine="https://search.brave.com/search?q=%s">Brave</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Excluded Sites Section -->
+      <section id="sec-exclusions" class="section">
+        <header class="page-head">
+          <div>
+            <h1>Excluded Sites</h1>
+            <p>Starhint stays quiet on pages matching these patterns. Supports wildcards like <code>*.figma.com/*</code> or bare domains like <code>mail.google.com</code>.</p>
+          </div>
+        </header>
+
+        <div class="panel">
+          <form id="exclude-form" class="inline-form">
+            <input id="exclude-input" class="input mono" type="text" placeholder="e.g. docs.google.com/* or figma.com" />
+            <button class="btn primary" type="submit">Add Rule</button>
+          </form>
+          <div id="exclusions-list" class="exclusions-list"></div>
+        </div>
+      </section>
+
+      <!-- Backup Section -->
+      <section id="sec-backup" class="section">
+        <header class="page-head">
+          <div>
+            <h1>Import &amp; Export</h1>
+            <p>Back up your Domain Rings and settings as portable JSON, or restore them on another machine.</p>
+          </div>
+        </header>
+
+        <div class="backup-grid">
+          <div class="panel">
+            <h2>Export</h2>
+            <p class="panel-copy">Download a validated JSON snapshot of your marks and configuration.</p>
+            <div class="btn-row">
+              <button id="export-full-btn" class="btn primary" type="button">Export Marks + Settings</button>
+              <button id="export-marks-btn" class="btn ghost" type="button">Export Marks Only</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Import</h2>
+            <p class="panel-copy">Select a Starhint JSON file or paste backup JSON below. Existing marks are replaced only after validation succeeds.</p>
+            <div class="btn-row">
+              <label class="btn ghost file-btn">
+                Choose JSON File
+                <input id="import-file-input" type="file" accept=".json,application/json" hidden />
+              </label>
+            </div>
+            <textarea id="import-textarea" class="textarea mono" rows="6" placeholder='{"app": "Starhint", "marks": { ... }}'></textarea>
+            <div class="btn-row">
+              <button id="import-paste-btn" class="btn primary" type="button">Validate &amp; Import</button>
+              <span id="import-status" class="status-inline"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Domain Modal -->
+  <div id="entry-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Add Domain to Ring</h3>
+        <button id="modal-close-btn" class="icon-close" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="entry-form" class="modal-body">
+        <div class="form-row">
+          <label class="form-label">
+            Mark Letter
+            <input id="entry-key-input" class="input mono key-box" type="text" maxlength="1" placeholder="g" required />
+          </label>
+          <label class="form-label flex-1">
+            Label (optional)
+            <input id="entry-label-input" class="input" type="text" placeholder="e.g. GitHub Mirror" />
+          </label>
+        </div>
+        <label class="form-label">
+          URL
+          <input id="entry-url-input" class="input mono" type="text" placeholder="https://gitlab.com/explore" required />
+        </label>
+        <div id="entry-domain-preview" class="domain-preview"></div>
+        <label class="form-label">
+          Title (optional)
+          <input id="entry-title-input" class="input" type="text" placeholder="Explore GitLab" />
+        </label>
+        <div id="entry-error" class="form-error" hidden></div>
+        <div class="modal-actions">
+          <button id="modal-cancel-btn" class="btn ghost" type="button">Cancel</button>
+          <button class="btn primary" type="submit">Save Domain</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/domain-utils.js"></script>
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
